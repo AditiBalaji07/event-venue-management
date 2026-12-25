@@ -7,6 +7,7 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
 import { LoadingSpinnerComponent } from '../../shared/loading-spinner.component';
 import { EmptyStateComponent } from '../../shared/empty-state.component';
 import { extractApiError } from '../../services/error-util';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-dashboard',
@@ -233,6 +234,18 @@ import { extractApiError } from '../../services/error-util';
       </div>
       }
     }
+  <section class="tableau-analytics" style="margin-top: 24px; overflow-x: auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h2>Event Venue Analytics Dashboard</h2>
+    <a [href]="tableauShareUrl" target="_blank" rel="noopener noreferrer">Open in Tableau</a>
+  </div>
+  <iframe
+    title="Tableau Event Venue Analytics Dashboard"
+    [src]="tableauEmbedUrl"
+    style="width: 100%; min-width: 1000px; height: 850px; border: 0;"
+    allowfullscreen>
+  </iframe>
+</section>
   `
 })
 export class DashboardComponent implements OnInit {
@@ -240,6 +253,14 @@ export class DashboardComponent implements OnInit {
   readonly loading = signal(true);
   readonly error = signal('');
   readonly summary = signal<DashboardSummary | null>(null);
+  private readonly sanitizer = inject(DomSanitizer);
+
+  readonly tableauShareUrl =
+  'https://public.tableau.com/app/profile/aditi.balaji7061/viz/VenueFlowAnalytics/Dashboard1';
+
+  readonly tableauEmbedUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+  'https://public.tableau.com/views/VenueFlowAnalytics/Dashboard1?:embed=yes&:showVizHome=no'
+);
 
   ngOnInit(): void {
     this.load();
