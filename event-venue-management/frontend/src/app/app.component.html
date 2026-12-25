@@ -1,0 +1,99 @@
+<div class="app-shell">
+  <div class="sidebar-scrim" [class.open]="mobileMenuOpen()" (click)="closeMenu()"></div>
+
+  <aside class="sidebar" [class.open]="mobileMenuOpen()">
+    <a class="sidebar-brand" routerLink="/dashboard">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2"/>
+          <path d="M8 2v4M16 2v4M3 10h18"/>
+          <path d="M9 15l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">VenueFlow</div>
+        <div class="brand-sub">Event Ops Portal</div>
+      </div>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <div class="nav-section-label">Master Records</div>
+      <a class="nav-link" routerLink="/venues" routerLinkActive="active" id="nav-venues">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+          <path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/>
+        </svg>
+        Venues
+      </a>
+      <a class="nav-link" routerLink="/speakers" routerLinkActive="active" id="nav-speakers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Speakers
+      </a>
+
+      <div class="nav-section-label">Operations</div>
+      <a class="nav-link" routerLink="/events" routerLinkActive="active" id="nav-events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        Events
+      </a>
+      <a class="nav-link" routerLink="/sessions" routerLinkActive="active" id="nav-sessions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        Session Timetable
+      </a>
+      <a class="nav-link" routerLink="/registrations" routerLinkActive="active" id="nav-registrations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        Registrations
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="stack-pill"><span class="status-dot"></span>Spring Boot + MySQL</div>
+      <div>Angular 19 Operations Portal</div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" (click)="toggleMenu()" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="topbar-context">
+          VenueFlow &nbsp;/&nbsp; <strong>{{ currentSection() }}</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a routerLink="/sessions" class="btn btn-secondary btn-sm">Timetable</a>
+        <a routerLink="/events/new" class="btn btn-primary btn-sm">+ New Event</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<app-toast-container></app-toast-container>

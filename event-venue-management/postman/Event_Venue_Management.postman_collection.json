@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Event Venue and Registration Management System",
+    "_postman_id": "a9d4e7f2-8c12-4b3e-9a71-evms20260001",
+    "description": "Complete CRUD and business-rule test collection for the Event Venue and Registration Management System Spring Boot REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "createdVenueId", "value": "1" },
+    { "key": "createdEventId", "value": "1" },
+    { "key": "createdSpeakerId", "value": "1" },
+    { "key": "createdSessionId", "value": "1" },
+    { "key": "createdRegistrationId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "0. Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard" }
+        }
+      ]
+    },
+    {
+      "name": "1. Venues",
+      "item": [
+        {
+          "name": "GET All Venues",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/venues" }
+        },
+        {
+          "name": "GET Venue By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/venues/1" }
+        },
+        {
+          "name": "POST Create Venue",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venueCode\": \"VEN-PUN-01\",\n  \"venueName\": \"Deccan Courtyard Hall\",\n  \"address\": \"18 Fergusson College Road\",\n  \"city\": \"Pune\",\n  \"capacity\": 90,\n  \"facilities\": \"Projector, Acoustic Panels, Stage Mics, High-Speed Wi-Fi\"\n}"
+            },
+            "url": "{{baseUrl}}/api/venues"
+          }
+        },
+        {
+          "name": "PUT Update Venue",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venueCode\": \"VEN-PUN-01\",\n  \"venueName\": \"Deccan Courtyard Hall (Renovated)\",\n  \"address\": \"18 Fergusson College Road\",\n  \"city\": \"Pune\",\n  \"capacity\": 110,\n  \"facilities\": \"Dual Projectors, Hybrid Streaming, Acoustic Panels, Wi-Fi\"\n}"
+            },
+            "url": "{{baseUrl}}/api/venues/{{createdVenueId}}"
+          }
+        },
+        {
+          "name": "DELETE Venue",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/venues/{{createdVenueId}}" }
+        }
+      ]
+    },
+    {
+      "name": "2. Events",
+      "item": [
+        {
+          "name": "GET All Events",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/events" }
+        },
+        {
+          "name": "GET Event By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/events/1" }
+        },
+        {
+          "name": "POST Create Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventCode\": \"EVT-2027-09\",\n  \"eventName\": \"Enterprise Architecture Exchange\",\n  \"eventType\": \"CONFERENCE\",\n  \"startDate\": \"2027-03-10\",\n  \"endDate\": \"2027-03-11\",\n  \"description\": \"Annual architecture review and systems design forum.\",\n  \"eventStatus\": \"PUBLISHED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/events"
+          }
+        },
+        {
+          "name": "PUT Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventCode\": \"EVT-2027-09\",\n  \"eventName\": \"Enterprise Architecture Exchange 2027\",\n  \"eventType\": \"CONFERENCE\",\n  \"startDate\": \"2027-03-10\",\n  \"endDate\": \"2027-03-12\",\n  \"description\": \"Extended three-day architecture review forum.\",\n  \"eventStatus\": \"PUBLISHED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}"
+          }
+        },
+        {
+          "name": "PATCH Update Event Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"eventStatus\": \"CANCELLED\" }" },
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}/status"
+          }
+        },
+        {
+          "name": "DELETE Event",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/events/{{createdEventId}}" }
+        }
+      ]
+    },
+    {
+      "name": "3. Speakers",
+      "item": [
+        {
+          "name": "GET All Speakers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/speakers" }
+        },
+        {
+          "name": "POST Create Speaker",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"speakerName\": \"Nandini Rao\",\n  \"organisation\": \"CloudScale Systems\",\n  \"email\": \"nandini.rao@cloudscale.in\",\n  \"phone\": \"+91 98220 77112\",\n  \"expertise\": \"Microservices, Event-Driven Design, API Governance\"\n}"
+            },
+            "url": "{{baseUrl}}/api/speakers"
+          }
+        },
+        {
+          "name": "PUT Update Speaker",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"speakerName\": \"Nandini Rao\",\n  \"organisation\": \"CloudScale Systems\",\n  \"email\": \"nandini.rao@cloudscale.in\",\n  \"phone\": \"+91 98220 77112\",\n  \"expertise\": \"Microservices, Kafka, API Governance\"\n}"
+            },
+            "url": "{{baseUrl}}/api/speakers/{{createdSpeakerId}}"
+          }
+        },
+        {
+          "name": "DELETE Speaker",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/speakers/{{createdSpeakerId}}" }
+        }
+      ]
+    },
+    {
+      "name": "4. Sessions (with Conflict Validation)",
+      "item": [
+        {
+          "name": "GET All Sessions",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/sessions" }
+        },
+        {
+          "name": "POST Create Valid Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"venueId\": 4,\n  \"speakerId\": 3,\n  \"sessionTitle\": \"Observability for Multi-Region Platforms\",\n  \"startDateTime\": \"2027-01-15T16:00:00\",\n  \"endDateTime\": \"2027-01-15T17:30:00\",\n  \"sessionCapacity\": 120\n}"
+            },
+            "url": "{{baseUrl}}/api/sessions"
+          }
+        },
+        {
+          "name": "POST Reject Venue Overlap (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"venueId\": 1,\n  \"speakerId\": 4,\n  \"sessionTitle\": \"Overlapping Keynote Conflict Test\",\n  \"startDateTime\": \"2027-01-14T10:00:00\",\n  \"endDateTime\": \"2027-01-14T11:30:00\",\n  \"sessionCapacity\": 50\n}"
+            },
+            "url": "{{baseUrl}}/api/sessions"
+          }
+        },
+        {
+          "name": "POST Reject Speaker Overlap (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"venueId\": 5,\n  \"speakerId\": 1,\n  \"sessionTitle\": \"Speaker Double-Booking Conflict Test\",\n  \"startDateTime\": \"2027-01-14T10:00:00\",\n  \"endDateTime\": \"2027-01-14T11:00:00\",\n  \"sessionCapacity\": 40\n}"
+            },
+            "url": "{{baseUrl}}/api/sessions"
+          }
+        },
+        {
+          "name": "DELETE Session",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/sessions/{{createdSessionId}}" }
+        }
+      ]
+    },
+    {
+      "name": "5. Registrations",
+      "item": [
+        {
+          "name": "GET All Registrations",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/registrations" }
+        },
+        {
+          "name": "POST Create Registration",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"attendeeName\": \"Megha Kulkarni\",\n  \"attendeeEmail\": \"megha.k@techbridge.in\",\n  \"phone\": \"+91 98211 65432\",\n  \"registrationStatus\": \"CONFIRMED\",\n  \"sessionSelection\": \"Keynote, Clean REST Contracts\"\n}"
+            },
+            "url": "{{baseUrl}}/api/registrations"
+          }
+        },
+        {
+          "name": "PATCH Cancel Registration",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"registrationStatus\": \"CANCELLED\" }" },
+            "url": "{{baseUrl}}/api/registrations/{{createdRegistrationId}}/status"
+          }
+        },
+        {
+          "name": "DELETE Registration",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/registrations/{{createdRegistrationId}}" }
+        }
+      ]
+    }
+  ]
+}
